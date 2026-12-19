@@ -2,6 +2,8 @@
 
 Panephone is a self-hosted Android emulator lab. Changes should keep the lab runnable on one machine with the Android SDK.
 
+By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Setup
 
 ```bash
