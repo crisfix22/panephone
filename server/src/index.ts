@@ -7,6 +7,7 @@ import fastifyWebsocket from "@fastify/websocket";
 import Fastify from "fastify";
 import type { WebSocket } from "ws";
 import { EmulatorManager, EmulatorManagerError } from "./android/emulator-manager.js";
+import { APP_VERSION } from "./app-version.js";
 import { registerAdminRoutes } from "./admin/admin-routes.js";
 import { registerAuth, requirePermission, requireUser } from "./auth/auth.js";
 import { can, UserStore } from "./auth/users.js";
@@ -106,7 +107,7 @@ app.setErrorHandler((error, _req, reply) => {
 
 // ---------- API pública ----------
 
-app.get("/api/health", async () => ({ ok: true }));
+app.get("/api/health", async () => ({ ok: true, version: APP_VERSION }));
 
 app.addHook("onSend", async (_req, reply) => {
   // Self-hosted labs should not be indexed if someone exposes them.

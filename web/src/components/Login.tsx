@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { APP_VERSION } from "../app-version";
 import { api, type User } from "../api";
 
 interface Props {
@@ -34,6 +35,7 @@ export function Login({ onLogin }: Props) {
           Panephone
         </div>
         <p className="muted small">Entrá con tu usuario del lab para usar los emuladores.</p>
+        <p className="muted small app-version">v{APP_VERSION}</p>
 
         <label className="field">
           <span>Email</span>
