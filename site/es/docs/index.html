@@ -14,6 +14,7 @@
       <nav class="nav">
         <a href="../index.html">Inicio</a>
         <a href="#quick-start">Inicio rápido</a>
+        <a href="https://github.com/crisfix22/panephone">GitHub</a>
         <span class="lang">
           <a href="../../docs/index.html">EN</a>
           <a href="index.html" aria-current="page">ES</a>
@@ -34,6 +35,7 @@
         <a href="#config">Configuración</a>
         <a href="#troubleshooting">Troubleshooting</a>
         <a href="#architecture">Arquitectura</a>
+        <a href="#github">GitHub</a>
       </nav>
 
       <article class="prose">
@@ -51,8 +53,6 @@
           <li>Le da a una persona el uso exclusivo de un emulador, con una queue por modelo.</li>
           <li>Guarda users, sessions, audit events, APKs y recordings en el host.</li>
         </ul>
-        <div class="note">Por ahora solo Android. iOS, grabación a Maestro y MCP quedan para más adelante.</div>
-
         <h2 id="requirements">Requisitos</h2>
         <ul>
           <li>Node.js 22.13 o más nuevo.</li>
@@ -67,7 +67,9 @@
         </p>
 
         <h2 id="quick-start">Inicio rápido</h2>
-        <pre>npm install
+        <pre>git clone https://github.com/crisfix22/panephone.git
+cd panephone
+npm install
 npm run doctor
 npm run dev</pre>
         <p>Abrí <code>http://localhost:5173</code>. Si la base está vacía, creá el primer admin en el browser.</p>
@@ -174,6 +176,12 @@ Android emulator (local AVD)</pre>
         <p>
           El browser decodifica el video. El server se ocupa de adb, leases, users, install de APKs y recordings.
           scrcpy habla con el emulador; Panephone no reimplementa el stack de display de Android.
+        </p>
+
+        <h2 id="github">GitHub</h2>
+        <p>
+          El código está en GitHub:
+          <a href="https://github.com/crisfix22/panephone">github.com/crisfix22/panephone</a>.
         </p>
       </article>
     </div>

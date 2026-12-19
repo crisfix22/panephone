@@ -26,13 +26,15 @@ code, pre, .mono {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; gap: 10px; align-items: baseline; text-decoration: none; }
 .brand strong { font-size: 1.35rem; letter-spacing: -0.03em; }
 .brand span { color: var(--muted); font-size: 0.95rem; }
-.nav { display: flex; gap: 18px; align-items: center; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+.nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: flex-end; font-family: system-ui, sans-serif; font-size: 0.95rem; }
 .nav a { text-decoration: none; }
 .nav a:hover { color: var(--accent); }
 .lang { display: flex; gap: 8px; margin-left: 6px; }
