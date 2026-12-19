@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panephone — emuladores Android en el browser</title>
+    <meta name="description" content="Emuladores Android self-hosted que se usan desde el browser." />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="alternate" hreflang="es" href="index.html" />
+    <link rel="alternate" hreflang="en" href="../index.html" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="index.html"><strong>Panephone</strong><span>self-hosted</span></a>
+      <nav class="nav">
+        <a href="docs/index.html">Docs</a>
+        <a href="docs/index.html#quick-start">Inicio rápido</a>
+        <span class="lang">
+          <a href="../index.html">EN</a>
+          <a href="index.html" aria-current="page">ES</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <h1>El emulador, en una página.</h1>
+          <p class="lead">
+            Panephone transmite un emulador Android real al browser. Cada device lo maneja una persona.
+            El APK, los usuarios y las grabaciones se quedan en tu máquina.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="docs/index.html#quick-start">Correrlo en local</a>
+            <a class="btn btn-ghost" href="docs/index.html">Leer los docs</a>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <p class="kicker">Sesión en vivo</p>
+            <p><strong>Pixel AVD</strong></p>
+            <p>Touch, teclado y la app real. Sin una granja de devices remotos.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap grid">
+        <article class="card">
+          <h2>Tus emuladores</h2>
+          <p>Apuntá Panephone al Android SDK de una laptop o de un host Linux. Arranca los AVD que ya creaste.</p>
+        </article>
+        <article class="card">
+          <h2>Una queue, no un todos contra todos</h2>
+          <p>Cada emulador lo maneja una persona. Las sessions idle se cierran. La siguiente persona recibe la app limpia si así lo configurás.</p>
+        </article>
+        <article class="card">
+          <h2>APKs y recordings</h2>
+          <p>Subí un build, se instala al tomar el emulador, y grabá la pantalla a MP4 sin mandar el video a una nube de terceros.</p>
+        </article>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <h2>Arrancar en esta máquina</h2>
+          <pre>git clone &lt;your-repo&gt;
+cd panephone
+npm install
+npm run doctor
+npm run dev</pre>
+          <p>Después abrí <span class="mono">http://localhost:5173</span> y creá el primer admin.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">Panephone · MIT · Android primero. iOS más adelante.</footer>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "panephone",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted Android emulators in the browser",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm:dev -w server\" \"npm:dev -w web\"",
+    "build": "npm run build -w web && npm run build -w server",
+    "start": "npm start -w server --",
+    "share": "npm run build && npm start -- --ngrok",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "test": "npm test -w server",
+    "doctor": "npm run doctor -w server",
+    "setup": "node server/scripts/fetch-scrcpy-server.mjs",
+    "postinstall": "node server/scripts/fetch-scrcpy-server.mjs",
+    "user": "cd server && tsx src/cli/user.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

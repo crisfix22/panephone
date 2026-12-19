@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs de Panephone</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="alternate" hreflang="es" href="index.html" />
+    <link rel="alternate" hreflang="en" href="../../docs/index.html" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="../index.html"><strong>Panephone</strong><span>docs</span></a>
+      <nav class="nav">
+        <a href="../index.html">Inicio</a>
+        <a href="#quick-start">Inicio rápido</a>
+        <span class="lang">
+          <a href="../../docs/index.html">EN</a>
+          <a href="index.html" aria-current="page">ES</a>
+        </span>
+      </nav>
+    </header>
+
+    <div class="wrap docs">
+      <nav class="toc">
+        <a href="#what">Qué es</a>
+        <a href="#requirements">Requisitos</a>
+        <a href="#quick-start">Inicio rápido</a>
+        <a href="#users">Users</a>
+        <a href="#sessions">Sessions</a>
+        <a href="#apks">APKs</a>
+        <a href="#recordings">Recordings</a>
+        <a href="#share">Compartir</a>
+        <a href="#config">Configuración</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#architecture">Arquitectura</a>
+      </nav>
+
+      <article class="prose">
+        <h1>Documentación</h1>
+        <p>
+          Panephone es un lab self-hosted de emuladores Android. Una sesión del browser maneja un AVD
+          local a través de adb y scrcpy. No es una granja de devices en la nube: la capacidad es la
+          cantidad de emuladores que esa máquina puede correr.
+        </p>
+
+        <h2 id="what">Qué es</h2>
+        <ul>
+          <li>Descubre los AVD y arranca uno cuando alguien lo elige.</li>
+          <li>Transmite H.264 y manda de vuelta touch, scroll y teclado.</li>
+          <li>Le da a una persona el uso exclusivo de un emulador, con una queue por modelo.</li>
+          <li>Guarda users, sessions, audit events, APKs y recordings en el host.</li>
+        </ul>
+        <div class="note">Por ahora solo Android. iOS, grabación a Maestro y MCP quedan para más adelante.</div>
+
+        <h2 id="requirements">Requisitos</h2>
+        <ul>
+          <li>Node.js 22.13 o más nuevo.</li>
+          <li>Android SDK con <code>platform-tools</code> y <code>emulator</code>.</li>
+          <li>Al menos un AVD. En Apple silicon, usá una system image arm64.</li>
+          <li>Chrome o Edge. WebCodecs necesita <code>localhost</code> o HTTPS.</li>
+        </ul>
+        <p>
+          Ubicaciones por defecto del SDK: <code>~/Library/Android/sdk</code> en macOS,
+          <code>~/Android/Sdk</code> en Linux, y <code>%LOCALAPPDATA%\Android\Sdk</code> en Windows.
+          Se puede pisar con <code>ANDROID_SDK_ROOT</code>.
+        </p>
+
+        <h2 id="quick-start">Inicio rápido</h2>
+        <pre>npm install
+npm run doctor
+npm run dev</pre>
+        <p>Abrí <code>http://localhost:5173</code>. Si la base está vacía, creá el primer admin en el browser.</p>
+        <p>Para un solo proceso que sirve la UI ya buildeada:</p>
+        <pre>npm run build
+npm start</pre>
+        <p>Después abrí <code>http://localhost:4300</code>.</p>
+        <p>
+          <code>npm install</code> descarga <code>scrcpy-server</code> v3.3.3 del release oficial de
+          Genymobile y verifica su SHA-256. El archivo queda en <code>server/vendor/</code>
+          y no se commitea.
+        </p>
+        <p>Opcional: copiá <code>.env.example</code> a <code>server/.env</code>.</p>
+
+        <h2 id="users">Users</h2>
+        <p>
+          El primer admin se puede crear en el browser o con el CLI. Las passwords se hashean con scrypt.
+          El login usa una cookie httpOnly y dura <code>LOGIN_HOURS</code> (12 por defecto).
+        </p>
+        <pre>npm run user -- add you@example.com "Your Name" admin
+npm run user -- list
+npm run user -- passwd you@example.com</pre>
+        <p>
+          Un user normal puede manejar emuladores y sus recordings. Los permisos
+          <code>versions.switch</code> y <code>versions.manage</code> controlan la elección y la subida de APKs.
+          <code>USER_EMAIL_DOMAIN</code> puede limitar las cuentas nuevas a un dominio. Vacío acepta cualquier email válido.
+        </p>
+
+        <h2 id="sessions">Sessions</h2>
+        <ul>
+          <li>Una persona y un emulador por session.</li>
+          <li>Si el modelo está ocupado, la siguiente persona espera en la queue de ese modelo. La pestaña tiene que quedar abierta.</li>
+          <li>Una session termina después de <code>SESSION_IDLE_MINUTES</code> sin input, o al llegar a <code>SESSION_MAX_MINUTES</code>.</li>
+          <li>Con <code>RESET_APP_ON_RELEASE=true</code>, al terminar una session se borra la data de la app.</li>
+          <li>Los emuladores que arrancó el lab se apagan después de <code>IDLE_SHUTDOWN_MINUTES</code> sin viewers.</li>
+        </ul>
+
+        <h2 id="apks">APKs</h2>
+        <p>
+          Los admins, o los users con <code>versions.manage</code>, suben APKs en la página Versions.
+          El primer upload queda como versión actual y se instala cuando alguien toma un emulador.
+          Los APKs no se pueden descargar desde el lab.
+        </p>
+        <ul>
+          <li><code>APP_PACKAGE</code> vacío: se acepta cualquier package. Restart y Close apuntan al package subido.</li>
+          <li>Definí <code>APP_PACKAGE</code> para aceptar solo esa app.</li>
+          <li>El APK tiene que traer código nativo para la ABI del emulador, salvo que no tenga native libraries.</li>
+          <li>Los APK debug se aceptan por defecto. <code>ALLOW_DEBUG_APKS=false</code> los rechaza.</li>
+        </ul>
+        <div class="note">
+          Un build debug de React Native o Flutter suele necesitar Metro o el tooling del framework.
+          Usá un APK release cuando el emulador tiene que abrir la app solo.
+        </div>
+
+        <h2 id="recordings">Recordings</h2>
+        <p>
+          Record escribe la pantalla del emulador a MP4 en el server, sin re-encode.
+          Cada persona ve sus recordings. Un admin puede ver todos.
+          Los archivos se borran después de <code>RECORDING_RETENTION_DAYS</code>.
+          Un recording se corta cuando termina la session del emulador, así no entra la session de la siguiente persona.
+        </p>
+
+        <h2 id="share">Compartir</h2>
+        <p>
+          El host por defecto es <code>127.0.0.1</code>. <code>npm run share</code> buildea la app y abre un túnel de ngrok.
+          El link igual pide el login del lab. <code>NGROK_ALLOW_EMAIL_DOMAIN</code> puede exigir antes una cuenta de la empresa,
+          si tu plan de ngrok incluye OAuth.
+        </p>
+        <p>No expongas el lab en internet pública sin HTTPS y una política de acceso clara.</p>
+
+        <h2 id="config">Configuración</h2>
+        <p>Todos los settings son opcionales y viven en <code>server/.env</code>. Los principales:</p>
+        <table>
+          <thead><tr><th>Variable</th><th>Default</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><code>PORT</code> / <code>HOST</code></td><td><code>4300</code> / <code>127.0.0.1</code></td><td>Dónde escucha el server</td></tr>
+            <tr><td><code>ANDROID_SDK_ROOT</code></td><td>default del OS</td><td>Android SDK</td></tr>
+            <tr><td><code>APP_PACKAGE</code></td><td>vacío</td><td>Fija uploads y controles de la app a un package</td></tr>
+            <tr><td><code>ALLOW_DEBUG_APKS</code></td><td><code>true</code></td><td>Acepta builds debug</td></tr>
+            <tr><td><code>MAX_EMULATORS</code></td><td><code>2</code></td><td>Emuladores prendidos a la vez</td></tr>
+            <tr><td><code>SESSION_IDLE_MINUTES</code></td><td><code>3</code></td><td>Timeout por idle</td></tr>
+            <tr><td><code>SESSION_MAX_MINUTES</code></td><td><code>30</code></td><td>Duración máxima de una session</td></tr>
+            <tr><td><code>RESET_APP_ON_RELEASE</code></td><td><code>true</code></td><td>Borra la data de la app al terminar una session</td></tr>
+            <tr><td><code>USER_EMAIL_DOMAIN</code></td><td>vacío</td><td>Limita users nuevos a un dominio</td></tr>
+            <tr><td><code>RECORDING_RETENTION_DAYS</code></td><td><code>7</code></td><td>Cuánto se guardan los recordings</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <ul>
+          <li><code>npm run doctor</code> reporta Node, el SDK, adb, el binario del emulator y los AVD.</li>
+          <li>Si el emulador no bootea, leé <code>server/data/logs/emulator-&lt;AVD&gt;.log</code>.</li>
+          <li>Una pantalla negra unos segundos en la primera conexión es scrcpy arrancando.</li>
+          <li>"This browser does not support WebCodecs" significa usar Chrome o Edge en localhost o HTTPS.</li>
+          <li>Si falla un install, aparece <code>INSTALL_FAILED_…</code> en el viewer y en el log del server. Las causas comunes son ABI distinta o el disco del emulador lleno.</li>
+        </ul>
+
+        <h2 id="architecture">Arquitectura</h2>
+        <pre>Browser (React + WebCodecs)
+    WebSocket
+Node server (Fastify)
+    adb + scrcpy
+Android emulator (local AVD)</pre>
+        <p>
+          El browser decodifica el video. El server se ocupa de adb, leases, users, install de APKs y recordings.
+          scrcpy habla con el emulador; Panephone no reimplementa el stack de display de Android.
+        </p>
+      </article>
+    </div>
+
+    <footer class="wrap foot">Documentación de Panephone</footer>
+  </body>
+</html>

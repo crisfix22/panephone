@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panephone — Android emulators in the browser</title>
+    <meta name="description" content="Self-hosted Android emulators you can use from the browser." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="es" href="es/index.html" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="index.html"><strong>Panephone</strong><span>self-hosted</span></a>
+      <nav class="nav">
+        <a href="docs/index.html">Docs</a>
+        <a href="docs/index.html#quick-start">Quick start</a>
+        <span class="lang">
+          <a href="index.html" aria-current="page">EN</a>
+          <a href="es/index.html">ES</a>
+        </span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <h1>The emulator, on a page.</h1>
+          <p class="lead">
+            Panephone streams a real Android emulator to the browser. One person drives each device.
+            The APK, the users, and the recordings stay on your machine.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="docs/index.html#quick-start">Run it locally</a>
+            <a class="btn btn-ghost" href="docs/index.html">Read the docs</a>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <p class="kicker">Live session</p>
+            <p><strong>Pixel AVD</strong></p>
+            <p>Touch, keyboard, and the real app. No remote device farm.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap grid">
+        <article class="card">
+          <h2>Your emulators</h2>
+          <p>Point Panephone at the Android SDK on a laptop or a Linux host. It boots the AVDs you already created.</p>
+        </article>
+        <article class="card">
+          <h2>A queue, not a free-for-all</h2>
+          <p>Each emulator has one driver. Idle sessions end. The next person gets a clean app if you want that.</p>
+        </article>
+        <article class="card">
+          <h2>APKs and recordings</h2>
+          <p>Upload a build, install it on claim, and record the screen to MP4 without sending video through a third-party cloud.</p>
+        </article>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <h2>Start on this machine</h2>
+          <pre>git clone &lt;your-repo&gt;
+cd panephone
+npm install
+npm run doctor
+npm run dev</pre>
+          <p>Then open <span class="mono">http://localhost:5173</span> and create the first admin.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">Panephone · MIT · Android first. iOS later.</footer>
+  </body>
+</html>

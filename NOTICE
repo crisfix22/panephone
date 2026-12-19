@@ -1,0 +1,18 @@
+Panephone
+Copyright (c) 2026 Panephone contributors
+
+This product includes software developed by third parties.
+
+scrcpy-server
+  Panephone downloads the official scrcpy server binary from Genymobile:
+  https://github.com/Genymobile/scrcpy
+  scrcpy is licensed under the Apache License, Version 2.0.
+  The binary is not committed to this repository. `npm run setup` fetches it
+  and checks its SHA-256 before use.
+
+Tango / ya-webadb (@yume-chan/*)
+  https://github.com/yume-chan/ya-webadb
+  Used to speak adb and the scrcpy protocol from Node.js and the browser.
+
+Other runtime dependencies are listed in package.json, server/package.json,
+and web/package.json. See each package for its license.
