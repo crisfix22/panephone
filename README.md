@@ -77,6 +77,13 @@ Upload APKs from **Versions**. The first upload becomes the current version and 
 - [Landing ES](site/es/index.html)
 - [Docs ES](site/es/docs/index.html)
 
+## Community
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security](SECURITY.md)
+- [Accessibility](ACCESSIBILITY.md)
+
 ## License
 
 MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE). scrcpy-server is Apache-2.0 and is downloaded, not vendored in git.
