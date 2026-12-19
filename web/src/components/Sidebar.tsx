@@ -7,6 +7,7 @@ import {
   Smartphone,
   Video,
 } from "lucide-react";
+import { APP_VERSION } from "../app-version";
 import type { User } from "../api";
 
 export type Page = "lab" | "recordings" | "versions" | "admin";
@@ -60,18 +61,18 @@ export function Sidebar({
             type="button"
             className="sidebar-menu-btn"
             onClick={onToggleCollapse}
-            title="Abrir menú"
-            aria-label="Abrir menú"
+            title={`Abrir menú · Panephone ${APP_VERSION}`}
+            aria-label={`Abrir menú · Panephone ${APP_VERSION}`}
           >
             <Menu size={20} strokeWidth={2} />
           </button>
         ) : (
           <>
-            <button type="button" className="sidebar-brand" onClick={() => onNavigate("lab")} title="Panephone">
+            <button type="button" className="sidebar-brand" onClick={() => onNavigate("lab")} title={`Panephone ${APP_VERSION}`}>
               <span className="brand-dot" />
               <span className="sidebar-brand-text">
                 <strong>Panephone</strong>
-                <span className="muted small">Android lab</span>
+                <span className="muted small">Android lab · {APP_VERSION}</span>
               </span>
             </button>
             <button

@@ -70,6 +70,10 @@ Subí APKs desde **Versions**. El primer upload queda como versión actual y se 
 - Definí `APP_PACKAGE` para fijar el lab a una app.
 - Los APK debug se aceptan. Un build debug de React Native o Flutter sigue necesitando su dev server; para un install standalone usá un build release.
 
+## Versión
+
+La versión actual de la app es `0.1.0`. Se muestra en el login y en el sidebar. `GET /api/health` devuelve `{ "ok": true, "version": "0.1.0" }`. Los releases se taggean `v0.1.0`, `v0.1.1`, y así, cuando `develop` entra a `main`.
+
 ## Docs
 
 - [Landing](site/es/index.html)

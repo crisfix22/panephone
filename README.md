@@ -70,6 +70,10 @@ Upload APKs from **Versions**. The first upload becomes the current version and 
 - Set `APP_PACKAGE` to pin the lab to one app.
 - Debug APKs are accepted. A React Native or Flutter debug build still needs its dev server; use a release build for a standalone install.
 
+## Version
+
+The current app version is `0.1.0`. It is shown on the login screen and in the sidebar. `GET /api/health` returns `{ "ok": true, "version": "0.1.0" }`. Releases are tagged `v0.1.0`, `v0.1.1`, and so on when `develop` is merged into `main`.
+
 ## Docs
 
 - [Landing](https://crisfix22.github.io/panephone/)
