@@ -72,10 +72,8 @@ Upload APKs from **Versions**. The first upload becomes the current version and 
 
 ## Docs
 
-- [Landing](site/index.html)
-- [Documentation](site/docs/index.html)
-- [Landing ES](site/es/index.html)
-- [Docs ES](site/es/docs/index.html)
+- [Landing](https://crisfix22.github.io/panephone/)
+- [Documentation](https://crisfix22.github.io/panephone/docs/)
 
 ## Community
 
