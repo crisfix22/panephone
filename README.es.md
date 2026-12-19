@@ -4,7 +4,9 @@ Emuladores Android en el browser. Self-hosted.
 
 Panephone transmite un emulador Android real a Chrome o Edge. Cada emulador lo maneja una persona; el resto espera en la queue. Los users, los APKs y los recordings se quedan en tu máquina.
 
-Sitio y docs: abrí [`site/es/index.html`](site/es/index.html), o publicá la carpeta `site/` con GitHub Pages.
+Código: [github.com/crisfix22/panephone](https://github.com/crisfix22/panephone)
+
+Sitio y docs: [crisfix22.github.io/panephone/es](https://crisfix22.github.io/panephone/es/)
 
 English: [README.md](README.md)
 
@@ -16,6 +18,8 @@ English: [README.md](README.md)
 - Chrome o Edge (WebCodecs). Usá `localhost` o HTTPS.
 
 ```bash
+git clone https://github.com/crisfix22/panephone.git
+cd panephone
 npm install
 npm run doctor
 npm run dev
