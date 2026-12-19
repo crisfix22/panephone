@@ -1224,6 +1224,10 @@ code {
   font-size: 17px;
 }
 
+.app-version {
+  margin: -6px 0 0;
+}
+
 .field {
   display: flex;
   flex-direction: column;

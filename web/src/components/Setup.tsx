@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { APP_VERSION } from "../app-version";
 import { api, type User } from "../api";
 
 interface Props {
@@ -42,6 +43,7 @@ export function Setup({ emailDomain, onDone }: Props) {
           Panephone
         </div>
         <h1 className="setup-title">Configuración inicial</h1>
+        <p className="muted small app-version">v{APP_VERSION}</p>
         <p className="muted small">
           No hay usuarios todavía. Creá el primer administrador para empezar a usar el lab. Después vas a poder dar de
           alta al resto desde Admin.

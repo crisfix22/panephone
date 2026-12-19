@@ -34,6 +34,7 @@
         <a href="#share">Sharing</a>
         <a href="#config">Configuration</a>
         <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#version">Version</a>
         <a href="#architecture">Architecture</a>
         <a href="#github">GitHub</a>
       </nav>
@@ -166,6 +167,13 @@ npm run user -- passwd you@example.com</pre>
           <li>"This browser does not support WebCodecs" means use Chrome or Edge on localhost or HTTPS.</li>
           <li>Install failures show <code>INSTALL_FAILED_…</code> in the viewer and the server log. Common causes are ABI mismatch or a full emulator disk.</li>
         </ul>
+
+        <h2 id="version">Version</h2>
+        <p>
+          The current app version is <code>0.1.0</code>. The login screen and the sidebar show it, and
+          <code>GET /api/health</code> returns <code>version</code>. A release tag such as <code>v0.1.0</code> is created
+          when <code>develop</code> is merged into <code>main</code> and that version is new.
+        </p>
 
         <h2 id="architecture">Architecture</h2>
         <pre>Browser (React + WebCodecs)
